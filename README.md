@@ -6,12 +6,12 @@ Add-on for importing and exporting PCD files from [Blender](https://www.blender.
 * No external dependencies. However, if installed - `python-lzf` will be used to speed-up decompression of *binary_compressed* clouds.
 * Supports exporting of PCD files in *binary* format.
 * Supports importing of PCD files in *ascii*, *binary*, and *binary_compressed* formats.
+* Supports drag-and-drop of PCD files into the 3D Viewport and Outliner (Blender 4.1+).
 
 ### Missing Features:
 * No support for coloured point-clouds (due to use of Blender mesh verticies).
 * No support for exporting point-clouds in formats other than *binary*.
 * No support for labelled point-clouds.
-* No drag-and-drop support for importing/exporting files.
 
 <p align="center">
   <img src="https://github.com/MarkHedleyJones/blender-pcd-io/raw/master/media/screenshot.png"/>
@@ -69,7 +69,7 @@ bpy.ops.export_mesh.pcd(filepath="/home/username/output_pointcloud.pcd")
 ```
 
 ### Tips:
-1. Although you can't drag-and-drop .pcd files directly into the viewport (yet), you can drag-and-drop files into the file dialog to quickly navigate to the relevant folder.
+1. You can drag-and-drop .pcd files directly into the 3D Viewport or Outliner to import them (requires Blender 4.1+).
 1. When exporting, ensure you have selected the items you wish to export. If no objects are selected in Blender, nothing will be exported and you may see an error.
 1. When exporting a pointcloud after making edits, make sure to exit the *Edit Mode* context (e.g. return to *Object Mode* context) otherwise your changes may not be reflected in the output file.
 1. If you have trouble with paths not being found when importing/exporting programatically, try using an *absolute path* and without path expansion. For example: `/home/username/thing.pcd`, rather than `~/thing.pcd`.
